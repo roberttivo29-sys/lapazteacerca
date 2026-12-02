@@ -1,5 +1,5 @@
 ﻿// ========================================
-// LA PAZ TE ACERCA — JavaScript v14.1
+// LA PAZ TE ACERCA — JavaScript v14.2
 // ========================================
 // Doctrina: rescatar lo operativo, reinventar lo estético.
 //
@@ -26,10 +26,13 @@
 // Cambios v14.1:
 // - NUEVO: generarBadgeDomicilio() para mostrar badge "Atención a domicilio".
 // - NUEVO: Badge integrado en generarTarjetaProveedor() y generarTarjetaDestacada().
+//
+// Cambios v14.2:
+// - FIX: Badge domicilio usa clase CSS (.badge-domicilio-web) en vez de estilos inline.
 // ========================================
 
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('✅ La Paz te Acerca - JS v14.1 cargado');
+    console.log('✅ La Paz te Acerca - JS v14.2 cargado');
 
     initHeader();
     initMenuHamburguesa();
@@ -80,18 +83,11 @@ function escaparHTML(valor) {
 // ========================================
 // v14.0: Formatear horario estructurado
 // ========================================
-// Convierte el objeto JSON de horario a texto legible.
-// Compatible con:
-//   - Horarios nuevos (objeto JSON)
-//   - Horarios antiguos (string de texto libre)
-//   - Casos vacíos (devuelve string vacío)
 function formatearHorario(horario) {
     if (!horario) return '';
 
-    // Si es string (proveedor antiguo no migrado), devolver tal cual
     if (typeof horario === 'string') return horario;
 
-    // Si es objeto estructurado
     if (horario.es_24horas) return 'Atención 24 horas';
 
     if (horario.dias === 'personalizado') {
@@ -117,11 +113,11 @@ function formatearHorario(horario) {
 }
 
 // ========================================
-// v14.1: Badge de atención a domicilio
+// v14.2: Badge de atención a domicilio (usa clase CSS)
 // ========================================
 function generarBadgeDomicilio(p) {
   if (p.domicilio) {
-    return '<div style="text-align:center; margin-bottom:.5rem;"><span style="display:inline-block; background:#10B981; color:#fff; padding:.3rem .8rem; border-radius:20px; font-size:.8rem; font-weight:600;"><i class="fas fa-home"></i> Atención a domicilio</span></div>';
+    return '<div style="text-align:center; margin-bottom:.5rem;"><span class="badge-domicilio-web"><i class="fas fa-home"></i> Atención a domicilio</span></div>';
   }
   return '';
 }
@@ -284,11 +280,9 @@ function generarTarjetaProveedor(p) {
         else if (dirLower.includes('la paz')) zonaBadge = '<span style="font-size:.7rem; background:#e2e8f0; padding:2px 6px; border-radius:4px;">📍 La Paz</span>';
     }
 
-    // Anti-redundancia: si hay descripción, úsala; si no, usa subcategoría
     const tieneDesc = p.descripcion && p.descripcion.trim() !== '';
     const serviciosLinea = tieneDesc ? p.descripcion : (p.subcategoria || '');
 
-    // v14.0: Lista de datos con horario formateado
     let datosLista = '';
     const horarioFormateado = formatearHorario(p.horario);
     if (horarioFormateado) datosLista += `<li><i class="fas fa-clock" style="width:16px; color:#3b82f6;"></i> ${escaparHTML(horarioFormateado)}</li>`;
@@ -383,7 +377,6 @@ function generarTarjetaDestacada(p) {
     const tieneDesc = p.descripcion && p.descripcion.trim() !== '';
     const serviciosLinea = tieneDesc ? p.descripcion : (p.subcategoria || '');
 
-    // v14.0: Horario formateado
     let datosLista = '';
     const horarioFormateado = formatearHorario(p.horario);
     if (horarioFormateado) datosLista += `<li><i class="fas fa-clock" style="width:16px; color:#3b82f6;"></i> ${escaparHTML(horarioFormateado)}</li>`;

@@ -1,7 +1,16 @@
 /* ============================================================
-   LA PAZ TE ACERCA — ADMIN v1.1
+   LA PAZ TE ACERCA — ADMIN v1.2
    Estilos propios del panel. Sin arrastrar el público.
+   
+   Cambios v1.2:
+   - @import tokens.css (fuente única de variables)
+   - Migradas clases .plantillas-box y .horario-container
+     desde el <style> inline de admin/index.html
+   - z-index usando variables (--z-modal, --z-toast)
+   - Transiciones usando variables (--t-fast, --t-norm)
    ============================================================ */
+
+@import url('tokens.css');
 
 /* ---------- 0. RESET ---------- */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -160,7 +169,6 @@ ul { list-style: none; }
 
 .btn-outline:hover { background: var(--azul-confianza); color: #fff; }
 
-/* v14.1: Botón Invitar */
 .btn-invitar { background: var(--grad-ocre); color: #fff; }
 .btn-invitar:hover { box-shadow: 0 0 30px rgba(217, 119, 6, .3); }
 
@@ -467,7 +475,7 @@ ul { list-style: none; }
   inset: 0;
   background: rgba(0, 0, 0, .5);
   backdrop-filter: blur(4px);
-  z-index: 9999;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -581,7 +589,7 @@ ul { list-style: none; }
   position: fixed;
   top: 20px;
   right: 20px;
-  z-index: 99999;
+  z-index: calc(var(--z-modal) + 1);
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
@@ -725,7 +733,191 @@ ul { list-style: none; }
   flex-wrap: wrap;
 }
 
-/* ---------- 17. RESPONSIVE ---------- */
+/* ---------- 17. v14.0: PLANTILLAS DE DESCRIPCIÓN (migradas del inline) ---------- */
+.plantillas-box {
+  background: var(--gris-suave);
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.plantillas-box-title {
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--gris-oscuro);
+  margin-bottom: .5rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.plantillas-box-title small {
+  font-weight: 400;
+  color: var(--gris-medio);
+  font-size: .8rem;
+}
+
+.plantillas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+
+.plantilla-chip {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  padding: .5rem .8rem;
+  border-radius: 6px;
+  font-size: .8rem;
+  cursor: pointer;
+  text-align: left;
+  max-width: 100%;
+  transition: var(--t-fast);
+  font-family: var(--f-cuerpo);
+  color: var(--gris-oscuro);
+  line-height: 1.4;
+}
+
+.plantilla-chip:hover { border-color: var(--azul-confianza); background: #EFF6FF; }
+.plantilla-chip.applied { border-color: var(--verde-accion); background: #ECFDF5; }
+
+.btn-manual {
+  background: none;
+  border: 1px dashed var(--gris-claro);
+  color: var(--gris-medio);
+  padding: .4rem .8rem;
+  border-radius: 6px;
+  font-size: .8rem;
+  cursor: pointer;
+  font-family: var(--f-cuerpo);
+}
+
+.btn-manual:hover { border-color: var(--gris-medio); color: var(--gris-oscuro); }
+
+.imagenes-muestra-grid {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+}
+
+.imagen-muestra-item { position: relative; width: 100px; }
+
+.imagen-muestra-item img {
+  width: 100px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--gris-borde);
+}
+
+.btn-usar-imagen {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: var(--verde-accion);
+  color: #fff;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: .7rem;
+  cursor: pointer;
+  font-family: var(--f-cuerpo);
+}
+
+.btn-usar-imagen:hover { background: var(--verde-oscuro); }
+
+/* ---------- 18. v14.0: SISTEMA DE HORARIOS (migradas del inline) ---------- */
+.horario-container {
+  background: var(--gris-suave);
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.horario-container-title {
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--gris-oscuro);
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.horario-container-title small {
+  font-weight: 400;
+  color: var(--gris-medio);
+  font-size: .8rem;
+}
+
+.chips-dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+
+.chip-dia {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  padding: .5rem .8rem;
+  border-radius: 6px;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: var(--t-fast);
+  font-family: var(--f-cuerpo);
+  color: var(--gris-oscuro);
+}
+
+.chip-dia:hover { border-color: var(--azul-confianza); background: #EFF6FF; }
+.chip-dia.activo { background: var(--azul-confianza); color: #fff; border-color: var(--azul-confianza); }
+
+.horario-reloj {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.horario-reloj label { font-size: .85rem; color: var(--gris-medio); font-weight: 500; }
+
+.horario-reloj input[type="time"] {
+  padding: .5rem;
+  border: 1px solid var(--gris-borde);
+  border-radius: 6px;
+  font-family: var(--f-cuerpo);
+  font-size: .9rem;
+}
+
+.horario-reloj input[type="time"]:focus { outline: none; border-color: var(--azul-confianza); }
+
+.horario-24h {
+  margin-top: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.horario-24h input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+.horario-24h label { font-size: .85rem; color: var(--gris-oscuro); cursor: pointer; }
+
+.horario-texto { margin-top: .75rem; }
+
+.horario-texto textarea {
+  width: 100%;
+  padding: .5rem;
+  border: 1px solid var(--gris-borde);
+  border-radius: 6px;
+  font-family: var(--f-cuerpo);
+  font-size: .9rem;
+  resize: vertical;
+}
+
+/* ---------- 19. RESPONSIVE ---------- */
 @media (max-width: 767px) {
   .form-grid { grid-template-columns: 1fr; }
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
