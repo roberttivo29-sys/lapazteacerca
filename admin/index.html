@@ -11,233 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        :root{
-            --azul-profundo:#0F172A;--azul-confianza:#1E40AF;--azul-claro:#3B82F6;
-            --ocre-calidad:#D97706;--ocre-oscuro:#B45309;--ocre-claro:#F59E0B;
-            --verde-accion:#10B981;--verde-oscuro:#059669;--rojo-alerta:#EF4444;
-            --whatsapp:#25D366;--whatsapp-hover:#20BA5A;
-            --fondo:#FDFBF7;--gris-suave:#F8FAFC;--gris-medio:#64748B;--gris-claro:#94A3B8;
-            --gris-borde:#E2E8F0;--gris-oscuro:#334155;--blanco:#FFFFFF;
-            --grad-azul:linear-gradient(135deg,#1E40AF,#0F172A);
-            --grad-ocre:linear-gradient(135deg,#D97706,#B45309);
-            --sh-1:0 1px 2px rgba(0,0,0,.05);--sh-2:0 4px 10px -2px rgba(0,0,0,.08);
-            --sh-3:0 12px 24px -6px rgba(0,0,0,.12);--sh-4:0 24px 48px -12px rgba(0,0,0,.20);
-            --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:22px;--r-full:9999px;
-            --f-titulo:'Poppins',sans-serif;--f-cuerpo:'Inter',sans-serif;
-            --sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:2rem;--sp-5:3rem;
-        }
-        body{font-family:var(--f-cuerpo);background:var(--gris-suave);color:var(--gris-oscuro);line-height:1.6}
-        .hidden{display:none!important}
-
-        /* LOGIN */
-        .login-wrapper{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--sp-3);background:var(--grad-azul)}
-        .login-container{max-width:420px;width:100%;padding:var(--sp-5);background:var(--blanco);border-radius:var(--r-lg);box-shadow:var(--sh-4)}
-        .login-header{text-align:center;margin-bottom:var(--sp-4)}
-        .login-header h2{font-family:var(--f-titulo);font-size:1.5rem;font-weight:800;color:var(--azul-profundo);margin-bottom:.5rem}
-        .login-header h2 i{color:var(--ocre-calidad);margin-right:.5rem}
-        .login-header p{color:var(--gris-medio);font-size:.9rem}
-        .security-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--verde-accion);color:#fff;padding:.4rem 1rem;border-radius:var(--r-full);font-size:.75rem;font-weight:600;margin-bottom:var(--sp-3)}
-        .form-group{margin-bottom:var(--sp-3)}
-        .form-label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.5rem;color:var(--gris-oscuro)}
-        .form-control{width:100%;padding:.75rem 1rem;border:2px solid var(--gris-borde);border-radius:var(--r-md);font-family:var(--f-cuerpo);font-size:1rem;transition:all .2s}
-        .form-control:focus{outline:none;border-color:var(--azul-confianza);box-shadow:0 0 0 3px rgba(30,64,175,.1)}
-        .input-group{display:flex;gap:.5rem}
-        .input-group .form-control{flex:1}
-        .btn-toggle-pass{background:var(--gris-suave);border:2px solid var(--gris-borde);border-radius:var(--r-md);padding:.75rem 1rem;cursor:pointer;transition:all .2s}
-        .btn-toggle-pass:hover{background:var(--gris-borde)}
-        .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.875rem 1.75rem;border-radius:var(--r-md);font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;border:2px solid transparent;font-family:var(--f-cuerpo)}
-        .btn:hover{transform:translateY(-2px);box-shadow:var(--sh-3)}
-        .btn-primary{background:var(--grad-azul);color:#fff}
-        .btn-primary:hover{box-shadow:0 0 30px rgba(30,64,175,.3)}
-        .btn-success{background:var(--verde-accion);color:#fff}
-        .btn-success:hover{background:var(--verde-oscuro)}
-        .btn-danger{background:var(--rojo-alerta);color:#fff}
-        .btn-danger:hover{background:#DC2626}
-        .btn-secondary{background:var(--gris-borde);color:var(--gris-oscuro)}
-        .btn-secondary:hover{background:var(--gris-claro)}
-        .btn-outline{background:transparent;border-color:var(--azul-confianza);color:var(--azul-confianza)}
-        .btn-outline:hover{background:var(--azul-confianza);color:#fff}
-        .btn-invitar{background:var(--grad-ocre);color:#fff}
-        .btn-invitar:hover{box-shadow:0 0 30px rgba(217,119,6,.3)}
-        .btn-block{width:100%}
-        .btn-sm{padding:.5rem 1rem;font-size:.85rem}
-        .login-error{background:#FEE2E2;color:#991B1B;padding:1rem;border-radius:var(--r-md);font-size:.9rem;margin-top:var(--sp-3);border-left:4px solid var(--rojo-alerta)}
-
-        /* ADMIN PANEL */
-        .admin-wrapper{max-width:1400px;margin:0 auto;padding:var(--sp-4)}
-        .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4);flex-wrap:wrap;gap:var(--sp-2)}
-        .admin-header h1{font-family:var(--f-titulo);font-size:1.5rem;font-weight:800;color:var(--azul-profundo)}
-        .admin-header h1 i{color:var(--ocre-calidad);margin-right:.5rem}
-        .session-info{display:flex;align-items:center;gap:var(--sp-2)}
-        .user-badge{background:var(--blanco);padding:.5rem 1rem;border-radius:var(--r-md);font-size:.9rem;font-weight:600;box-shadow:var(--sh-1)}
-        .session-timer{font-size:.85rem;color:var(--gris-medio)}
-        .session-timer i{color:var(--ocre-calidad);margin-right:.3rem}
-
-        /* TABS */
-        .admin-tabs{display:flex;gap:.5rem;margin-bottom:var(--sp-4);border-bottom:2px solid var(--gris-borde);padding-bottom:var(--sp-2)}
-        .admin-tab{padding:.75rem 1.5rem;background:var(--blanco);border:2px solid var(--gris-borde);border-radius:var(--r-md);cursor:pointer;font-weight:600;font-size:.9rem;transition:all .2s;display:flex;align-items:center;gap:.5rem}
-        .admin-tab:hover{border-color:var(--ocre-calidad);color:var(--ocre-calidad)}
-        .admin-tab.active{background:var(--grad-ocre);color:#fff;border-color:var(--ocre-oscuro)}
-        .admin-tab i{font-size:1rem}
-
-        /* STATS BAR */
-        .stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-2);margin-bottom:var(--sp-4)}
-        .stat-box{background:var(--blanco);padding:var(--sp-3);border-radius:var(--r-md);box-shadow:var(--sh-2);text-align:center}
-        .stat-box strong{display:block;font-size:1.8rem;font-weight:800;color:var(--azul-confianza);font-family:var(--f-titulo)}
-        .stat-box span{font-size:.85rem;color:var(--gris-medio);font-weight:500}
-
-        /* CARDS */
-        .card{background:var(--blanco);border-radius:var(--r-md);box-shadow:var(--sh-2);margin-bottom:var(--sp-3)}
-        .card-body{padding:var(--sp-3)}
-        .card-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp-2)}
-        .card-title{font-family:var(--f-titulo);font-size:1.2rem;font-weight:700;color:var(--azul-profundo)}
-
-        /* PROVIDER CARDS */
-        .provider-card{background:var(--blanco);padding:var(--sp-3);border-radius:var(--r-md);margin-bottom:var(--sp-2);box-shadow:var(--sh-1);transition:all .2s;border-left:4px solid var(--azul-confianza)}
-        .provider-card:hover{transform:translateX(4px);box-shadow:var(--sh-2)}
-        .provider-info{flex:1;min-width:250px}
-        .provider-info h4{font-family:var(--f-titulo);font-size:1.1rem;font-weight:700;color:var(--azul-profundo);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-        .provider-info p{font-size:.9rem;color:var(--gris-medio);margin-bottom:.3rem}
-        .provider-info p strong{color:var(--gris-oscuro)}
-        .provider-actions{display:flex;gap:.5rem;flex-wrap:wrap}
-
-        /* BADGES */
-        .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .75rem;border-radius:var(--r-full);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
-        .badge-destacado{background:var(--ocre-claro);color:#1F2937}
-        .badge-24h{background:var(--azul-profundo);color:#fff}
-        .badge-domicilio{background:var(--verde-accion);color:#fff}
-        .badge-gratuito{background:#F1F5F9;color:#475569;border:1px solid #CBD5E1}
-        .badge-basico{background:var(--grad-azul);color:#fff}
-        .badge-completo{background:var(--grad-ocre);color:#fff;box-shadow:0 0 10px rgba(217,119,6,.5)}
-
-        /* QUICK SEARCH */
-        .quick-search-container{background:var(--blanco);padding:var(--sp-3);border-radius:var(--r-md);margin-bottom:var(--sp-3);box-shadow:var(--sh-2)}
-        .quick-search-container h3{font-family:var(--f-titulo);font-size:1.2rem;font-weight:700;color:var(--azul-profundo);margin-bottom:var(--sp-2)}
-        .quick-search-container h3 i{color:var(--ocre-calidad);margin-right:.5rem}
-        .search-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--sp-2);margin-bottom:var(--sp-3)}
-        .results-counter{background:#EFF6FF;padding:.75rem 1rem;border-radius:var(--r-md);font-size:.9rem;color:var(--azul-confianza);font-weight:600;margin-bottom:var(--sp-3)}
-
-        .quick-provider-row{background:var(--blanco);padding:var(--sp-3);border-radius:var(--r-md);margin-bottom:var(--sp-2);border-left:4px solid var(--azul-confianza);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp-2);box-shadow:var(--sh-1)}
-        .quick-provider-info{flex:1;min-width:250px}
-        .quick-provider-info h5{font-family:var(--f-titulo);font-size:1rem;font-weight:700;color:var(--azul-profundo);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-        .quick-provider-info p{font-size:.85rem;color:var(--gris-medio);margin-bottom:.2rem}
-        .quick-provider-actions{display:flex;gap:.5rem;flex-wrap:wrap}
-        .btn-copy{background:var(--verde-accion);color:#fff;border:none;padding:.5rem 1rem;border-radius:var(--r-sm);font-size:.85rem;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.3rem}
-        .btn-copy:hover{background:var(--verde-oscuro);transform:translateY(-2px)}
-        .btn-whatsapp-direct{background:var(--whatsapp);color:#fff;border:none;padding:.5rem 1rem;border-radius:var(--r-sm);font-size:.85rem;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.3rem;text-decoration:none}
-        .btn-whatsapp-direct:hover{background:var(--whatsapp-hover);transform:translateY(-2px)}
-
-        .no-results{text-align:center;padding:var(--sp-5);color:var(--gris-claro)}
-        .no-results i{font-size:3rem;margin-bottom:var(--sp-2);display:block}
-
-        /* v14.1: SELECCIÓN MÚLTIPLE */
-        .seleccion-bar{background:var(--blanco);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);margin-bottom:var(--sp-2);box-shadow:var(--sh-2);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-2);border-left:4px solid var(--verde-accion)}
-        .seleccion-info{font-weight:600;color:var(--azul-profundo);font-size:.9rem}
-        .seleccion-info i{color:var(--verde-accion);margin-right:.5rem}
-        .seleccion-actions{display:flex;gap:.5rem;flex-wrap:wrap}
-        .btn-copiar-multiple{background:var(--verde-accion);color:#fff;border:none;padding:.5rem 1rem;border-radius:var(--r-sm);font-size:.85rem;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.3rem;font-weight:600}
-        .btn-copiar-multiple:hover{background:var(--verde-oscuro);transform:translateY(-2px)}
-        .btn-copiar-multiple:disabled{background:var(--gris-claro);cursor:not-allowed;transform:none}
-        .checkbox-seleccion{width:18px;height:18px;cursor:pointer;accent-color:var(--verde-accion);flex-shrink:0}
-        .quick-provider-row.seleccionado{border-left-color:var(--verde-accion);background:#F0FDF4}
-        .seleccionar-todos-row{display:flex;align-items:center;gap:.5rem;margin-bottom:var(--sp-2)}
-        .seleccionar-todos-row label{font-size:.85rem;color:var(--gris-medio);cursor:pointer}
-
-        /* v14.1: MODAL INVITACIONES */
-        .invitacion-preview{background:var(--gris-suave);border:1px solid var(--gris-borde);border-radius:var(--r-md);padding:var(--sp-3);margin-top:var(--sp-2);max-height:400px;overflow-y:auto;white-space:pre-wrap;font-family:var(--f-cuerpo);font-size:.9rem;line-height:1.6;color:var(--gris-oscuro)}
-        .invitacion-hint{background:#FEF3C7;border-left:4px solid var(--ocre-calidad);padding:var(--sp-2);border-radius:var(--r-md);font-size:.85rem;color:#92400E;margin-top:var(--sp-2)}
-        .invitacion-hint i{color:var(--ocre-calidad);margin-right:.5rem}
-        .invitacion-actions{display:flex;gap:var(--sp-2);margin-top:var(--sp-3);flex-wrap:wrap}
-
-        /* MODAL */
-        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:var(--sp-3);opacity:0;visibility:hidden;transition:all .3s}
-        .modal-overlay.active{opacity:1;visibility:visible}
-        .modal-content{background:var(--blanco);border-radius:var(--r-lg);max-width:800px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--sh-4);transform:scale(.95);transition:transform .3s}
-        .modal-overlay.active .modal-content{transform:scale(1)}
-        .modal-header{padding:var(--sp-3);border-bottom:2px solid var(--gris-borde);display:flex;justify-content:space-between;align-items:center}
-        .modal-header h3{font-family:var(--f-titulo);font-size:1.3rem;font-weight:700;color:var(--azul-profundo)}
-        .modal-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--gris-medio);transition:color .2s}
-        .modal-close:hover{color:var(--rojo-alerta)}
-        .modal-body{padding:var(--sp-3)}
-        .modal-footer{padding:var(--sp-3);border-top:2px solid var(--gris-borde);display:flex;justify-content:flex-end;gap:var(--sp-2)}
-        .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}
-        .form-grid .full-width{grid-column:1/-1}
-        .form-check{display:flex;align-items:center;gap:.5rem}
-        .form-check input[type="checkbox"]{width:18px;height:18px;cursor:pointer}
-
-        /* IMAGE UPLOAD */
-        .image-upload-container{display:flex;gap:.5rem;align-items:center;margin-bottom:var(--sp-1)}
-        .image-upload-container input[type="text"]{flex:1}
-        .image-preview{max-width:100px;max-height:100px;border-radius:var(--r-sm);margin-top:.5rem}
-        .upload-progress{height:4px;background:var(--gris-borde);border-radius:2px;overflow:hidden;margin-top:.5rem}
-        .upload-progress-bar{height:100%;background:var(--ocre-calidad);width:0%;transition:width .3s}
-        .upload-status{font-size:.75rem;margin-top:.3rem;color:var(--gris-medio)}
-        .upload-status.success{color:var(--verde-accion)}
-        .upload-status.error{color:var(--rojo-alerta)}
-
-        /* v14.0: PLANTILLAS DE DESCRIPCIÓN */
-        .plantillas-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:1rem;margin-top:1rem}
-        .plantillas-box-title{font-weight:600;font-size:.9rem;color:#334155;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
-        .plantillas-box-title small{font-weight:400;color:#64748B;font-size:.8rem}
-        .plantillas-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
-        .plantilla-chip{background:#fff;border:1px solid #E2E8F0;padding:.5rem .8rem;border-radius:6px;font-size:.8rem;cursor:pointer;text-align:left;max-width:100%;transition:all .2s;font-family:var(--f-cuerpo);color:#334155;line-height:1.4}
-        .plantilla-chip:hover{border-color:#1E40AF;background:#EFF6FF}
-        .plantilla-chip.applied{border-color:#10B981;background:#ECFDF5}
-        .btn-manual{background:none;border:1px dashed #94A3B8;color:#64748B;padding:.4rem .8rem;border-radius:6px;font-size:.8rem;cursor:pointer;font-family:var(--f-cuerpo)}
-        .btn-manual:hover{border-color:#64748B;color:#334155}
-        .imagenes-muestra-grid{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
-        .imagen-muestra-item{position:relative;width:100px}
-        .imagen-muestra-item img{width:100px;height:75px;object-fit:cover;border-radius:6px;border:1px solid #E2E8F0}
-        .btn-usar-imagen{position:absolute;bottom:4px;right:4px;background:#10B981;color:#fff;border:none;padding:2px 6px;border-radius:4px;font-size:.7rem;cursor:pointer;font-family:var(--f-cuerpo)}
-        .btn-usar-imagen:hover{background:#059669}
-
-        /* v14.0: SISTEMA DE HORARIOS */
-        .horario-container{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:1rem;margin-top:1rem}
-        .horario-container-title{font-weight:600;font-size:.9rem;color:#334155;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
-        .horario-container-title small{font-weight:400;color:#64748B;font-size:.8rem}
-        .chips-dias{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
-        .chip-dia{background:#fff;border:1px solid #E2E8F0;padding:.5rem .8rem;border-radius:6px;font-size:.85rem;cursor:pointer;transition:all .2s;font-family:var(--f-cuerpo);color:#334155}
-        .chip-dia:hover{border-color:#1E40AF;background:#EFF6FF}
-        .chip-dia.activo{background:#1E40AF;color:#fff;border-color:#1E40AF}
-        .horario-reloj{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-        .horario-reloj label{font-size:.85rem;color:#64748B;font-weight:500}
-        .horario-reloj input[type="time"]{padding:.5rem;border:1px solid #E2E8F0;border-radius:6px;font-family:var(--f-cuerpo);font-size:.9rem}
-        .horario-reloj input[type="time"]:focus{outline:none;border-color:#1E40AF}
-        .horario-24h{margin-top:.75rem;display:flex;align-items:center;gap:.5rem}
-        .horario-24h input[type="checkbox"]{width:18px;height:18px;cursor:pointer}
-        .horario-24h label{font-size:.85rem;color:#334155;cursor:pointer}
-        .horario-texto{margin-top:.75rem}
-        .horario-texto textarea{width:100%;padding:.5rem;border:1px solid #E2E8F0;border-radius:6px;font-family:var(--f-cuerpo);font-size:.9rem;resize:vertical}
-
-        /* TOAST */
-        .toast-container{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:var(--sp-2);max-width:400px}
-        .toast{background:var(--blanco);border-radius:var(--r-md);box-shadow:var(--sh-4);padding:var(--sp-3);display:flex;align-items:flex-start;gap:var(--sp-2);border-left:4px solid var(--azul-confianza);animation:slideInRight .3s ease-out}
-        .toast-success{border-left-color:var(--verde-accion)}
-        .toast-error{border-left-color:var(--rojo-alerta)}
-        .toast-warning{border-left-color:var(--ocre-calidad)}
-        .toast-icon{font-size:1.5rem;flex-shrink:0}
-        .toast-success .toast-icon{color:var(--verde-accion)}
-        .toast-error .toast-icon{color:var(--rojo-alerta)}
-        .toast-warning .toast-icon{color:var(--ocre-calidad)}
-        .toast-content{flex:1}
-        .toast-title{font-weight:700;color:var(--azul-profundo);margin-bottom:.2rem;font-size:.95rem}
-        .toast-message{color:var(--gris-medio);font-size:.85rem}
-        .toast-close{background:none;border:none;color:var(--gris-claro);cursor:pointer;font-size:1rem}
-        @keyframes slideInRight{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
-
-        /* RESPONSIVE */
-        @media(max-width:767px){
-            .form-grid{grid-template-columns:1fr}
-            .stats-bar{grid-template-columns:repeat(2,1fr)}
-            .provider-card{flex-direction:column}
-            .provider-actions{width:100%;justify-content:flex-start}
-            .quick-provider-row{flex-direction:column;align-items:flex-start}
-            .quick-provider-actions{width:100%}
-            .seleccion-bar{flex-direction:column;align-items:flex-start}
-        }
-    </style>
+    <!-- v14.1: CSS externos (reemplaza el <style> inline) -->
+    <link rel="stylesheet" href="../css/tokens.css?v=14.1">
+    <link rel="stylesheet" href="../css/admin.css?v=14.1">
 </head>
 <body>
 
@@ -309,7 +85,6 @@
                     <div>
                         <button onclick="addProvider()" class="btn btn-success"><i class="fas fa-plus"></i> Agregar Negocio</button>
                         <button onclick="loadProviders()" class="btn btn-primary" style="margin-left:.5rem"><i class="fas fa-sync"></i> Recargar</button>
-                        <!-- v14.1: Botón Invitar Proveedor -->
                         <button onclick="abrirModalInvitacion()" class="btn btn-invitar" style="margin-left:.5rem"><i class="fas fa-bullhorn"></i> Invitar Proveedor</button>
                     </div>
                 </div>
@@ -355,7 +130,6 @@
                     </div>
                 </div>
 
-                <!-- v14.1: Seleccionar todos -->
                 <div class="seleccionar-todos-row">
                     <input type="checkbox" id="seleccionarTodos" class="checkbox-seleccion" onchange="toggleSeleccionarTodos()">
                     <label for="seleccionarTodos">Seleccionar todos los resultados</label>
@@ -363,7 +137,6 @@
 
                 <div id="resultsCounter" class="results-counter hidden"></div>
 
-                <!-- v14.1: Barra de selección múltiple -->
                 <div id="seleccionBar" class="seleccion-bar hidden">
                     <div class="seleccion-info">
                         <i class="fas fa-check-circle"></i>
@@ -434,7 +207,6 @@
                             <input type="text" id="f_whatsapp" class="form-control">
                         </div>
 
-                        <!-- v14.0: SISTEMA DE HORARIOS -->
                         <div class="full-width">
                             <div class="horario-container">
                                 <div class="horario-container-title">
@@ -467,7 +239,6 @@
                             <textarea id="f_descripcion" class="form-control" rows="2"></textarea>
                         </div>
 
-                        <!-- v14.0: PLANTILLAS DE DESCRIPCIÓN -->
                         <div class="full-width">
                             <div id="seccionPlantillas" class="plantillas-box hidden">
                                 <div class="plantillas-box-title">
@@ -480,7 +251,6 @@
                             </div>
                         </div>
 
-                        <!-- IMÁGENES -->
                         <div class="full-width">
                             <label class="form-label">Imágenes del Negocio</label>
                             <small style="color:var(--gris-medio);font-size:.8rem;display:block;margin-bottom:var(--sp-2)">Gratuito: 1 imagen | Básico: 2 imágenes | Completo: 3 imágenes (y destacado automático)</small>
@@ -512,7 +282,6 @@
                             <div class="upload-status" id="status3"></div>
                             <img id="preview3" class="image-preview hidden" src="" alt="Preview 3">
 
-                            <!-- v14.0: IMÁGENES DE MUESTRA -->
                             <div id="seccionImagenesMuestra" class="plantillas-box hidden">
                                 <div class="plantillas-box-title">
                                     📸 ¿Sin fotos aún? Usa una de muestra <small>(puedes reemplazarla después)</small>
@@ -544,7 +313,6 @@
                                 <label for="f_24horas_switch">Nocturno/Festivos</label>
                             </div>
                         </div>
-                        <!-- v14.1: ATENCIÓN A DOMICILIO -->
                         <div>
                             <label class="form-label">¿Atención a domicilio?</label>
                             <div class="form-check" style="margin-top:.5rem">
@@ -567,7 +335,7 @@
         </div>
     </div>
 
-    <!-- v14.1: MODAL INVITACIONES -->
+    <!-- MODAL INVITACIONES -->
     <div class="modal-overlay" id="invitacionModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -633,17 +401,13 @@
     <!-- TOAST CONTAINER -->
     <div id="toastContainer" class="toast-container"></div>
 
-    <!-- v14.0: IMPORTAR SCRIPTS -->
+    <!-- SCRIPTS -->
     <script src="plantillas.js"></script>
     <script src="comunicacion.js"></script>
     <script src="horarios.js"></script>
-    <!-- v14.1: Sistema de invitaciones -->
     <script src="invitaciones.js"></script>
 
     <script>
-        // ==========================================
-        // CONFIGURACIÓN
-        // ==========================================
         const CONFIG = {
             API_BASE: '/api',
             SESSION_TIMEOUT: 7200000,
@@ -665,20 +429,14 @@
         let sessionToken = '';
         let providers = [];
         let sessionTimerInterval;
-
-        // v14.1: Estado de selección múltiple
         let proveedoresSeleccionados = new Set();
         let listaFiltradaActual = [];
 
-        // ==========================================
-        // UTILIDADES
-        // ==========================================
         function escaparHTML(v) {
             if (v === null || v === undefined) return '';
             return String(v).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
         }
 
-        // v14.1: Formatear horario en el admin (para evitar [object Object])
         function formatearHorarioAdmin(horario) {
             if (!horario) return 'Sin horario';
             if (typeof horario === 'string') {
@@ -704,9 +462,6 @@
             return dias || 'Sin horario';
         }
 
-        // ==========================================
-        // LOGIN
-        // ==========================================
         function togglePassword() {
             const input = document.getElementById('adminPass');
             const icon = document.getElementById('toggleIcon');
@@ -727,10 +482,7 @@
             const pass = document.getElementById('adminPass').value;
             const loginBtn = document.getElementById('loginBtn');
 
-            if (!user || !pass) {
-                showError('Por favor completa todos los campos');
-                return;
-            }
+            if (!user || !pass) { showError('Por favor completa todos los campos'); return; }
 
             loginBtn.disabled = true;
             loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verificando...';
@@ -801,9 +553,6 @@
             el.classList.remove('hidden');
         }
 
-        // ==========================================
-        // API
-        // ==========================================
         async function apiRequest(endpoint, method = 'GET', body = null) {
             const options = {
                 method,
@@ -841,9 +590,6 @@
             return response.json();
         }
 
-        // ==========================================
-        // NAVEGACIÓN
-        // ==========================================
         function cambiarTab(tab) {
             document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
             if (tab === 'gestion') {
@@ -925,9 +671,6 @@
             document.getElementById('f_subcategoria').value = this.value;
         });
 
-        // ==========================================
-        // PLANTILLAS DE DESCRIPCIÓN
-        // ==========================================
         function renderPlantillas(subcategoria) {
             const seccion = document.getElementById('seccionPlantillas');
             const chips = document.getElementById('chipsPlantillas');
@@ -976,9 +719,6 @@
             document.getElementById('seccionPlantillas').classList.add('hidden');
         }
 
-        // ==========================================
-        // IMÁGENES DE MUESTRA
-        // ==========================================
         function renderImagenesMuestra(subcategoria) {
             const seccion = document.getElementById('seccionImagenesMuestra');
             const miniaturas = document.getElementById('miniaturasMuestra');
@@ -1020,9 +760,6 @@
             showToast('Imagen aplicada', `Imagen ${numero} de muestra cargada`, 'success', 2000);
         }
 
-        // ==========================================
-        // REGLAS DE IMÁGENES POR PLAN
-        // ==========================================
         function toggleImagenesPorPlan() {
             const plan = document.getElementById('f_tipo_plan').value;
             const img2 = document.getElementById('imgGroup2');
@@ -1057,9 +794,6 @@
             }
         }
 
-        // ==========================================
-        // SUBIDA DE IMÁGENES
-        // ==========================================
         function handleFileSelect(numero, input) {
             const file = input.files[0];
             if (!file) return;
@@ -1138,9 +872,6 @@
             }
         }
 
-        // ==========================================
-        // CRUD
-        // ==========================================
         async function loadProviders() {
             document.getElementById('loading').classList.remove('hidden');
             document.getElementById('providersList').innerHTML = '';
@@ -1234,7 +965,6 @@
         function renderConsultaRapida(lista) {
             const container = document.getElementById('consultaRapidaList');
 
-            // v14.1: Al re-renderizar, limpiar selección
             listaFiltradaActual = lista;
             proveedoresSeleccionados.clear();
             const bar = document.getElementById('seleccionBar');
@@ -1320,9 +1050,6 @@ ${texto}
             });
         }
 
-        // ==========================================
-        // v14.1: SELECCIÓN MÚLTIPLE
-        // ==========================================
         function actualizarSeleccion() {
             const checkboxes = document.querySelectorAll('.checkbox-seleccion[data-index]');
             proveedoresSeleccionados.clear();
@@ -1425,12 +1152,8 @@ ${bloques}
             });
         }
 
-        // ==========================================
-        // v14.1: SISTEMA DE INVITACIONES
-        // ==========================================
         function abrirModalInvitacion() {
             document.getElementById('invitacionModal').classList.add('active');
-            // Resetear formulario
             document.getElementById('inv_categoria').value = '';
             document.getElementById('inv_subcategoria').innerHTML = '<option value="">Primero selecciona categoría</option>';
             document.getElementById('inv_nombre').value = '';
@@ -1690,9 +1413,6 @@ ${bloques}
             }
         }
 
-        // ==========================================
-        // TOASTS
-        // ==========================================
         function showToast(title, message, type = 'info', duration = 5000) {
             const container = document.getElementById('toastContainer');
             const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
@@ -1712,9 +1432,6 @@ ${bloques}
             setTimeout(() => toast.remove(), duration);
         }
 
-        // ==========================================
-        // INICIALIZACIÓN
-        // ==========================================
         window.addEventListener('load', () => {
             const savedToken = sessionStorage.getItem('lp_session_token');
             const loginTime = sessionStorage.getItem('lp_session_time');

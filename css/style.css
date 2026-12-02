@@ -1,5 +1,5 @@
 ﻿/* ============================================================
-   LA PAZ TE ACERCA — CSS PÚBLICO v13.17
+   LA PAZ TE ACERCA — CSS PÚBLICO v14.2
    Doctrina: rescatar lo operativo, reinventar lo estético.
    
    Cambios v13.0 → v13.16: (ver historial previo)
@@ -9,6 +9,9 @@
    - FIX: Márgenes mínimos en "Negocios Recomendados" (móvil).
    - FIX: Título y subtítulo compactos en móvil.
    - FIX: Padding mínimo en featured-section (móvil).
+   
+   Cambios v14.2:
+   - NUEVO: .badge-domicilio-web para badge de atención a domicilio
    ============================================================ */
 
 @import url('tokens.css');
@@ -900,6 +903,18 @@ section + section { margin-top: var(--sp-5); }
   margin-bottom: .5rem;
 }
 
+/* v14.1: Badge de atención a domicilio (web pública) */
+.badge-domicilio-web {
+  display: inline-block;
+  background: var(--verde-accion);
+  color: #fff;
+  padding: .3rem .8rem;
+  border-radius: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 .badge-24h-pulse { animation: pulse-24h 2s infinite; }
 
 @keyframes pulse-24h {
@@ -1684,7 +1699,6 @@ section + section { margin-top: var(--sp-5); }
   .cta-proveedor, .btn-proveedor { display: none; }
   .logo { padding-right: 0; }
 
-  /* Sidebar sin sticky en móvil */
   .sidebar {
     position: static;
     max-height: none;
@@ -1693,7 +1707,6 @@ section + section { margin-top: var(--sp-5); }
     padding-right: 0;
   }
 
-  /* DRAWER con transform */
   .nav-simetrico {
     display: flex;
     position: fixed;
@@ -1846,21 +1859,18 @@ section + section { margin-top: var(--sp-5); }
    FIX v13.17: MÓVIL COMPACTO (≤767px)
    ============================================================ */
 @media (max-width: 767px) {
-  /* Paddings laterales mínimos */
   .container { padding: 0 .75rem; }
   .header-dynamic { padding: .4rem 0; }
   .header-content { padding: 0 .75rem; gap: .4rem; }
   
-  /* Logo compacto */
   .logo h1 { font-size: clamp(1rem, 4.5vw, 1.3rem); letter-spacing: -.3px; }
   .logo h1 i { font-size: clamp(.9rem, 4.5vw, 1.2rem); }
   .tagline { font-size: clamp(.55rem, 1.5vw, .65rem); letter-spacing: .3px; margin-top: 2px; }
 
-  /* FIX v13.17: Hero compacto - sin espacio blanco abajo */
   .hero {
     padding: 1.2rem .75rem;
     border-radius: 10px;
-    margin-bottom: var(--sp-2); /* Reducido de sp-5 a sp-2 */
+    margin-bottom: var(--sp-2);
   }
   
   .hero-number { border-radius: 10px; padding: .8rem .6rem; margin-bottom: .6rem; }
@@ -1870,7 +1880,6 @@ section + section { margin-top: var(--sp-5); }
   .btn-wa-hero { font-size: .82rem; padding: .65rem 1rem; }
   .btn-call-hero { font-size: .78rem; padding: .65rem .85rem; }
 
-  /* FIX v13.17: Chips del hero compactos */
   .hero-chips-wrapper {
     padding: .7rem .6rem;
     margin-top: .6rem;
@@ -1881,40 +1890,37 @@ section + section { margin-top: var(--sp-5); }
   .chip { padding: .45rem .5rem; font-size: .72rem; max-width: none; letter-spacing: .1px; }
   .chip i { font-size: .75rem; }
 
-  /* FIX v13.17: Secciones con margen mínimo (elimina espacio blanco) */
-  section + section { margin-top: var(--sp-2); } /* Reducido de sp-5 a sp-2 */
+  section + section { margin-top: var(--sp-2); }
   .categories-section { margin-bottom: var(--sp-2); }
 
-  /* FIX v13.17: Títulos compactos */
   .section-title {
-    font-size: 1.25rem; /* Reducido */
-    margin-bottom: var(--sp-1); /* Reducido de sp-3 a sp-1 */
+    font-size: 1.25rem;
+    margin-bottom: var(--sp-1);
     gap: .4rem;
   }
   
   .section-description {
-    font-size: .82rem; /* Reducido */
-    margin-bottom: var(--sp-2); /* Reducido de sp-4 a sp-2 */
+    font-size: .82rem;
+    margin-bottom: var(--sp-2);
     line-height: 1.4;
     padding: 0 .5rem;
   }
 
-  /* FIX v13.17: Featured section (Negocios Recomendados) compacta */
   .featured-section {
-    padding: var(--sp-2) .75rem; /* Reducido */
+    padding: var(--sp-2) .75rem;
     border-radius: 10px;
-    margin: var(--sp-2) 0; /* Reducido de sp-4 a sp-2 */
+    margin: var(--sp-2) 0;
   }
   
   .featured-section h3 {
-    font-size: 1.15rem; /* Reducido de 1.5rem */
-    margin-bottom: var(--sp-1); /* Reducido */
+    font-size: 1.15rem;
+    margin-bottom: var(--sp-1);
   }
   
   .featured-section > p {
-    font-size: .82rem; /* Reducido de 1.05rem */
+    font-size: .82rem;
     line-height: 1.4;
-    margin-bottom: var(--sp-2); /* Reducido */
+    margin-bottom: var(--sp-2);
   }
 
   .featured-section.cta-final {
@@ -1922,11 +1928,9 @@ section + section { margin-top: var(--sp-5); }
     padding: var(--sp-2) .75rem;
   }
 
-  /* FIX v13.17: Grid de destacados compacto */
   .destacados-grid { gap: var(--sp-2); }
   .destacado-card { padding: var(--sp-2); }
   
-  /* FIX v13.17: Tarjetas de proveedor compactas */
   .category-card, .destacado-card, .sidebar-section, .trust-bar, .acordeon-info {
     border-radius: 10px;
   }
@@ -1939,45 +1943,35 @@ section + section { margin-top: var(--sp-5); }
   .category-actions .btn { min-width: 110px; padding: .5rem .7rem; font-size: .8rem; }
   .proveedor-servicios { font-size: .82rem; margin-bottom: var(--sp-1); }
 
-  /* FIX v13.17: Grids en una columna */
   .categories-grid { grid-template-columns: 1fr; gap: var(--sp-2); }
   .testimonials-grid, .destacados-grid, .proveedores-grid { grid-template-columns: 1fr; }
   .testimonial-card { padding: var(--sp-2); }
   
-  /* FIX v13.17: Trust bar compacto */
   .trust-bar { padding: var(--sp-2); margin: var(--sp-2) 0; }
   .trust-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-2); }
   .trust-item { padding: var(--sp-1); }
   .trust-item i { font-size: 1.2rem; }
   .trust-item span { font-size: .78rem; }
 
-  /* FIX v13.17: Footer compacto */
   .footer { padding: var(--sp-3) 0 var(--sp-2); }
   .footer-content { grid-template-columns: 1fr; gap: var(--sp-2); }
   .footer-legal p { font-size: .72rem; }
   
-  /* FIX v13.17: Botón volver arriba */
   .back-to-top { bottom: 70px; right: 10px; width: 40px; height: 40px; font-size: .85rem; }
   
-  /* FIX v13.17: Toast compacto */
   .toast-container { top: auto; bottom: 70px; right: 6px; left: 6px; max-width: none; }
   .toast { font-size: .82rem; padding: var(--sp-2); }
   
-  /* FIX v13.17: Filtros compactos */
   .filtros-vivos { gap: .3rem; margin: var(--sp-2) 0; }
   .filtro-chip { padding: .3rem .6rem; font-size: .75rem; letter-spacing: .1px; }
   
-  /* FIX v13.17: Galerías compactas */
   .galeria-proveedor { margin-bottom: .75rem; }
   
-  /* FIX v13.17: Badge 24h compacto */
   .badge-24horas { font-size: .68rem; padding: .2rem .5rem; }
   .aviso-24horas { font-size: .7rem; margin-top: -.3rem; margin-bottom: .5rem; }
   
-  /* FIX v13.17: Badges de plan compactos */
   .badge-nivel { font-size: .65rem; padding: .2rem .6rem; }
   
-  /* FIX v13.17: Sidebar compacto */
   .sidebar-section { padding: var(--sp-2); margin-bottom: var(--sp-2); }
   .sidebar-section h3 { font-size: .95rem; margin-bottom: var(--sp-2); padding-bottom: var(--sp-1); }
   .sidebar-section > p { font-size: .82rem; margin-bottom: var(--sp-2); }
